@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Mill Management Software</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="ph-fill ph-grains"></i></div>
+                <div class="logo-text">RiceFlow<br><span>Manager</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="parties">
+                    <i class="ph ph-users"></i> Parties
+                </a>
+                <a href="#" class="nav-item" data-page="purchases">
+                    <i class="ph ph-shopping-cart"></i> Purchases
+                </a>
+                <a href="#" class="nav-item" data-page="sales">
+                    <i class="ph ph-tag"></i> Sales
+                </a>
+                <a href="#" class="nav-item" data-page="builties">
+                    <i class="ph ph-truck"></i> Builty
+                </a>
+                <a href="#" class="nav-item" data-page="ledger">
+                    <i class="ph ph-book-open"></i> Party Ledger
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="ph ph-chart-line-up"></i> Reports
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>v1.0 - Rice Mill</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-search">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Search parties, dates, builties...">
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn theme-toggle" title="Toggle Theme"><i class="ph ph-moon"></i></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=User&background=3B82F6&color=fff" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Container -->
+            <div class="page-container" id="page-container">
+                <!-- Pages will be injected/toggled here -->
+                
+                <section id="dashboard" class="page-section active">
+                    <h1 class="page-title">Dashboard</h1>
+                    <div id="dashboard-content"></div>
+                </section>
+
+                <section id="parties" class="page-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Party Management</h1>
+                        <button class="btn btn-primary" onclick="window.Parties.showAddModal()">
+                            <i class="ph ph-plus"></i> Add Party
+                        </button>
+                    </div>
+                    <div id="parties-content"></div>
+                </section>
+
+                <section id="purchases" class="page-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Purchase Entry</h1>
+                        <button class="btn btn-primary" onclick="window.Purchases.showAddModal()">
+                            <i class="ph ph-plus"></i> New Purchase
+                        </button>
+                    </div>
+                    <div id="purchases-content"></div>
+                </section>
+
+                <section id="sales" class="page-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Sale Entry</h1>
+                        <button class="btn btn-primary" onclick="window.Sales.showAddModal()">
+                            <i class="ph ph-plus"></i> New Sale
+                        </button>
+                    </div>
+                    <div id="sales-content"></div>
+                </section>
+
+                <section id="builties" class="page-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Builty Management</h1>
+                        <button class="btn btn-primary" onclick="window.Builties.showAddModal()">
+                            <i class="ph ph-plus"></i> New Builty
+                        </button>
+                    </div>
+                    <div id="builties-content"></div>
+                </section>
+
+                <section id="ledger" class="page-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Party Ledger</h1>
+                    </div>
+                    <div id="ledger-content"></div>
+                </section>
+
+                <section id="reports" class="page-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Reports Dashboard</h1>
+                    </div>
+                    <div id="reports-content"></div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals Container -->
+    <div id="modal-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/parties.js"></script>
+    <script src="js/pages/purchases.js"></script>
+    <script src="js/pages/sales.js"></script>
+    <script src="js/pages/builties.js"></script>
+    <script src="js/pages/ledger.js"></script>
+    <script src="js/pages/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
